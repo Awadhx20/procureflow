@@ -23,4 +23,20 @@
         <field name="privilege_id" ref="privilege_procureflow_requests"/>
         <field name="implied_ids" eval="[Command.link(ref('group_procureflow_employee'))]"/>
      </record>
+
+
+
+
+
+
+
+
+
+
+
+     <record id="Procurement_Approver_group" model="res.groups">
+        <field name="name">Procurement Approver</field>
+        <field name="privilege_id" ref="privilege_procureflow_requests"/>
+        
+     </record>
 </odoo>

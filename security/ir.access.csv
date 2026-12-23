@@ -3,3 +3,8 @@ access_procureflow_request_user,Request Employee,model_procureflow_request,group
 access_procureflow_request_line_user,Line Employee,model_procureflow_request_line,group_procureflow_employee,cru,"[('request_id.requester_id', '=', user.id)]"
 access_procureflow_request_manager,Request Manager,model_procureflow_request,group_procureflow_manager,ru,"[('department_id.manager_id.user_id', '=', user.id)]"
 access_procureflow_request_line_manager,Line Manager,model_procureflow_request_line,group_procureflow_manager,ru,"[('request_id.department_id.manager_id.user_id', '=', user.id)]"
+
+
+
+access_Procurement_Approver_group,Approver Read,model_procureflow_request,Procurement_Approver_group,r,"[('company_id', 'in', company_ids)]"
+access_procurement_approver_update,Approver Update,model_procureflow_request,Procurement_Approver_group,u,"[('company_id', 'in', company_ids), ('state', '=', 'department_approved')]"

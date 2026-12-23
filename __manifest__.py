@@ -10,6 +10,7 @@
         "mail",
         "hr",
         "product",
+  
     ],
     "data": [
         "security/groups.xml",

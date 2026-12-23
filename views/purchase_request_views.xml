@@ -22,6 +22,10 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="action_submit" string="Submit" type="object" groups="procureflow.group_procureflow_employee" class="btn btn-primary" invisible="state != 'draft'" />
+                    <button name="action_department_approve" string="Approve" type="object" groups="procureflow.group_procureflow_manager" class="btn" invisible="state != 'submitted'" />
+                    
+                    <button name="action_final_approve" string="Final Approval" type="object" groups="procureflow.Procurement_Approver_group" class="btn" invisible="state != 'department_approved'" />
                     <field name="state" widget="statusbar" />
                 </header>
 

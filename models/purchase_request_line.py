@@ -42,3 +42,11 @@ class PurchaseRequestLine(models.Model):
     def _compute_subtotal(self):
         for line in self:
             line.subtotal = line.quantity * line.unit_price
+
+
+    @api.onchange('product_id')
+    def _onchange_product_id(self):
+        if self.product_id:
+            self.unit_price = self.product_id.standard_price
+        else:
+            self.unit_price = 0.0

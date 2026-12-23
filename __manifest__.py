@@ -1,16 +1,24 @@
 {
-    'name': 'ProcureFlow Purchase',
-    'version': '20.0.1.0',
-    'summary': 'Internal Purchase Requests and Approvals',
-    'author': 'Awadh Balhool',
-    'category': 'Purchases',
-    'license': 'LGPL-3',
-    'depends': [
-        'base',
-        'mail',
-        
+    "name": "ProcureFlow Purchase",
+    "version": "20.0.1.0",
+    "summary": "Internal Purchase Requests and Approvals",
+    "author": "Awadh Balhool",
+    "category": "Purchases",
+    "license": "LGPL-3",
+    "depends": [
+        "base",
+        "mail",
+        "hr",
+        "product",
     ],
-    'data': [],
-    'installable': True,
-    'application': True,
+    "data": [
+        "security/groups.xml",
+        "security/ir.access.csv",
+        "views/purchase_request_views.xml",
+        "views/menus.xml",
+        "data/sequence.xml",
+       
+    ],
+    "installable": True,
+    "application": True,
 }

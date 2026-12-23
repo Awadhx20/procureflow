@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="request-category" model="ir.module.category">
+        <field name="name">Procurement</field>
+    </record>
+
+
+    <record id="privilege_procureflow_requests" model="res.groups.privilege">
+        <field name="name">Procurement</field>
+        <field name="category_id" ref="request-category"/>
+    </record>
+    <!-- employee group -->
+    <record id="group_procureflow_employee" model="res.groups">
+        <field name="name">Procurement Employee</field>
+        <field name="privilege_id" ref="privilege_procureflow_requests"/>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <!-- manager group -->
+     <record id="group_procureflow_manager" model="res.groups">
+        <field name="name">Department Manager</field>
+        <field name="privilege_id" ref="privilege_procureflow_requests"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_procureflow_employee'))]"/>
+     </record>
+</odoo>

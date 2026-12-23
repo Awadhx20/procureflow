@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_procureflow_request_user,Request Employee,model_procureflow_request,group_procureflow_employee,cru,"[('requester_id', '=', user.id)]"
+access_procureflow_request_line_user,Line Employee,model_procureflow_request_line,group_procureflow_employee,cru,"[('request_id.requester_id', '=', user.id)]"
+access_procureflow_request_manager,Request Manager,model_procureflow_request,group_procureflow_manager,ru,"[('department_id.manager_id.user_id', '=', user.id)]"
+access_procureflow_request_line_manager,Line Manager,model_procureflow_request_line,group_procureflow_manager,ru,"[('request_id.department_id.manager_id.user_id', '=', user.id)]"

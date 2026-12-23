@@ -1,0 +1,36 @@
+<odoo>
+    <menuitem
+        id="procureflow_root_menu"
+        name="name"
+       />
+
+       <menuitem 
+        id="procureflow_requests_menu" 
+        name="Requests"
+         parent="procureflow_root_menu"
+         />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <menuitem id="procureflow_root_menu"
+              name="ProcureFlow"/>
+
+    <menuitem id="procureflow_requests_menu"
+              name="Purchase Requests"
+              parent="procureflow_root_menu"
+              action="procureflow_request_action"/>
+</odoo>

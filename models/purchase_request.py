@@ -65,6 +65,7 @@ class PurchaseRequest(models.Model):
             ("approved", "Approved"),
             ("rejected", "Rejected"),
             ("ordered", "Ordered"),
+            ("cancelled", "Cancelled"),
         ],
         default="draft",
         required=True,
@@ -316,3 +317,30 @@ class PurchaseRequest(models.Model):
         }
 
 
+    def _mark_ordered(self):
+        self.check_access("write")
+
+        for request in self:
+            if (
+                request.state != "approved"
+                or not request.purchase_order_id
+                or request.purchase_order_id.state != "purchase"
+            ):
+                raise UserError(
+                    "A confirmed purchase order is required."
+                )
+
+        return super().write({"state": "ordered"})
+    
+
+
+    def _mark_cancelled(self):
+        for request in self:
+            if (
+                request.state in ("approved", "ordered")
+                and request.purchase_order_id
+                and request.purchase_order_id.state == "cancel"
+            ):
+                super(PurchaseRequest, request).write({
+                    "state": "cancelled",
+                })

@@ -75,6 +75,9 @@
                             <field name="purchase_order_id"
                                 readonly="1"
                                 invisible="not purchase_order_id" />
+                            <field name="receipt_status"
+                                readonly="1"
+                                invisible="not purchase_order_id" />
                         </group>
                     </group>
 

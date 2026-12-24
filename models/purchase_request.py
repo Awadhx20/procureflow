@@ -70,6 +70,7 @@ class PurchaseRequest(models.Model):
         default="draft",
         required=True,
     )
+   
     rejection_reason = fields.Text(
         string='Rejection Reason',
         readonly=True,
@@ -93,6 +94,15 @@ class PurchaseRequest(models.Model):
         readonly=True,
         copy=False,
     )
+    receipt_status = fields.Selection(
+        related="purchase_order_id.receipt_status",
+        string="Receipt Status",
+        readonly=True,
+    )
+
+
+
+
     @api.depends("line_ids.subtotal")
     def _compute_amount_total(self):
         for request in self:

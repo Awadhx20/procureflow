@@ -11,6 +11,7 @@
         "hr",
         "product",
         "purchase",
+        "purchase_stock",
     ],
     "data": [
         "security/groups.xml",

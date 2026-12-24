@@ -40,6 +40,12 @@
                         groups="procureflow.Procurement_Approver_group" class="btn"
                         invisible="state != 'department_approved'" />
                     <field name="state" widget="statusbar" />
+
+                    <button name="action_create_rfq"
+                        string="Create RFQ"
+                        type="object"
+                        groups="purchase.group_purchase_user"
+                        invisible="state != 'approved' or not vendor_id or purchase_order_id" />
                 </header>
 
                 <sheet>
@@ -61,6 +67,14 @@
 
                             <field name="company_id" />
                             <field name="currency_id" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="vendor_id"
+                                readonly="state != 'approved' or purchase_order_id" />
+
+                            <field name="purchase_order_id"
+                                readonly="1"
+                                invisible="not purchase_order_id" />
                         </group>
                     </group>
 

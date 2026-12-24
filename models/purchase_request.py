@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import api, fields, models, Command
 from odoo.exceptions import UserError, AccessError
 
 
@@ -81,7 +81,17 @@ class PurchaseRequest(models.Model):
         readonly=True,
         default="New",
     )
-
+    vendor_id = fields.Many2one(
+        'res.partner',
+        string='Vendor',
+        copy=False,
+    )
+    purchase_order_id = fields.Many2one(
+        'purchase.order',
+        string='Purchase Order',
+        readonly=True,
+        copy=False,
+    )
     @api.depends("line_ids.subtotal")
     def _compute_amount_total(self):
         for request in self:
@@ -100,10 +110,37 @@ class PurchaseRequest(models.Model):
 
     def write(self, vals):
         if "state" in vals:
-            raise UserError("Use the workflow buttons to change the state.")
-        if any(request.state != "draft" for request in self):
-            raise UserError("You can only edit draft requests.")
+            raise UserError(
+                "Use the workflow buttons to change the state."
+            )
+
+        for request in self:
+            if request.state == "draft":
+                if "vendor_id" in vals:
+                    raise UserError(
+                        "Select the vendor after approval."
+                    )
+                continue
+
+            if (
+                request.state == "approved"
+                and not request.purchase_order_id
+                and set(vals) == {"vendor_id"}
+            ):
+                if not self.env.user.has_group(
+                    "purchase.group_purchase_user"
+                ):
+                    raise AccessError(
+                        "Only purchase users can select the vendor."
+                    )
+                continue
+
+            raise UserError(
+                "You can only edit draft requests."
+            )
+
         return super().write(vals)
+    
 
     def action_submit(self):
         self.ensure_one()
@@ -221,3 +258,61 @@ class PurchaseRequest(models.Model):
             'state': 'rejected',
             'rejection_reason': reason,
         })
+
+
+   
+
+    def action_create_rfq(self):
+        self.ensure_one()
+        self.check_access("write")
+
+        if not self.env.user.has_group("purchase.group_purchase_user"):
+            raise AccessError("Only purchase users can create an RFQ.")
+
+        if self.state != "approved":
+            raise UserError("Only approved requests can create an RFQ.")
+
+        if not self.vendor_id:
+            raise UserError("Please select a vendor.")
+
+        if self.purchase_order_id:
+            raise UserError("An RFQ already exists for this request.")
+
+        if not self.line_ids:
+            raise UserError("Please add at least one product.")
+
+        order_lines = []
+
+        for line in self.line_ids:
+            order_lines.append(
+                Command.create({
+                    "product_id": line.product_id.id,
+                    "product_qty": line.quantity,
+                    "price_unit": line.unit_price,
+                    "uom_id": line.product_id.uom_id.id,
+                })
+            )
+
+        rfq = self.env["purchase.order"].with_company(
+            self.company_id
+        ).create({
+            "partner_id": self.vendor_id.id,
+            "company_id": self.company_id.id,
+            "currency_id": self.currency_id.id,
+            "origin": self.req_ref,
+            "order_line": order_lines,
+        })
+
+        super().write({
+            "purchase_order_id": rfq.id,
+        })
+
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "purchase.order",
+            "res_id": rfq.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+

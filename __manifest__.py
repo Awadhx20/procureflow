@@ -10,7 +10,7 @@
         "mail",
         "hr",
         "product",
-  
+        "purchase",
     ],
     "data": [
         "security/groups.xml",
@@ -18,8 +18,7 @@
         "views/purchase_request_views.xml",
         "views/menus.xml",
         "data/sequence.xml",
-        "wizard/rejection_wizard_views.xml"
-       
+        "wizard/rejection_wizard_views.xml",
     ],
     "installable": True,
     "application": True,

@@ -18,6 +18,7 @@
         "views/purchase_request_views.xml",
         "views/menus.xml",
         "data/sequence.xml",
+        "wizard/rejection_wizard_views.xml"
        
     ],
     "installable": True,

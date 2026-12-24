@@ -8,3 +8,10 @@ access_procureflow_request_line_manager,Line Manager,model_procureflow_request_l
 
 access_Procurement_Approver_group,Approver Read,model_procureflow_request,Procurement_Approver_group,r,"[('company_id', 'in', company_ids)]"
 access_procurement_approver_update,Approver Update,model_procureflow_request,Procurement_Approver_group,u,"[('company_id', 'in', company_ids), ('state', '=', 'department_approved')]"
+
+
+
+
+
+access_procureflow_reject_request_manager,Reject Wizard Manager,model_procureflow_rejection_wizard,group_procureflow_manager,cru,"[('request_id.department_id.manager_id.user_id', '=', user.id)]"
+access_procureflow_reject_request_approver,Reject Wizard Approver,model_procureflow_rejection_wizard,Procurement_Approver_group,cru,"[('request_id.company_id', 'in', company_ids), ('request_id.state', '=', 'department_approved')]"
